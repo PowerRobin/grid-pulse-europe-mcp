@@ -1,0 +1,6 @@
+node_modules
+.git
+test/*.png
+test/*-log.txt
+*.log
+.env

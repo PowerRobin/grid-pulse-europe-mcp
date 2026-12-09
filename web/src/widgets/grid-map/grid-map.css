@@ -1,0 +1,243 @@
+.gp-root {
+  --gp-bg1: #eef3fa;
+  --gp-bg2: #dfe7f2;
+  --gp-land: #d5dbe5;
+  --gp-border: #ffffff;
+  --gp-flow: #1e293b;
+  --gp-sel: #0f172a;
+  --gp-hatch-bg: #e3e7ee;
+  --gp-hatch-line: #a9b2c3;
+  --gp-glass: rgba(255, 255, 255, 0.82);
+  --gp-grad-a: #2563eb;
+  --gp-grad-b: #7c3aed;
+}
+[data-theme="dark"] .gp-root {
+  --gp-bg1: #16203a;
+  --gp-bg2: #0e1220;
+  --gp-land: #1d2333;
+  --gp-border: #0e1220;
+  --gp-flow: #e9f1ff;
+  --gp-sel: #ffffff;
+  --gp-hatch-bg: #262d42;
+  --gp-hatch-line: #5a6588;
+  --gp-glass: rgba(11, 13, 18, 0.78);
+  --gp-grad-a: #5b8cff;
+  --gp-grad-b: #9b6bff;
+}
+
+.gp-mapbox {
+  background: radial-gradient(ellipse at 50% 40%, var(--gp-bg1) 0%, var(--gp-bg2) 75%);
+}
+.gp-root > :not(.gp-map-area) {
+  flex-shrink: 0;
+}
+.gp-map-area {
+  min-height: 0;
+}
+.gp-footer {
+  overflow-wrap: anywhere;
+}
+.gp-mix-segment {
+  min-width: 1px;
+  border: 0;
+  padding: 0;
+  cursor: help;
+  transition: transform 0.15s, opacity 0.15s, box-shadow 0.15s;
+}
+.gp-mix-segment:first-child {
+  border-radius: 4px 0 0 4px;
+}
+.gp-mix-segment:last-child {
+  border-radius: 0 4px 4px 0;
+}
+.gp-mix-segment.active {
+  position: relative;
+  z-index: 1;
+  transform: scaleY(1.7);
+  box-shadow: 0 0 0 2px var(--app-surface), 0 2px 8px #0004;
+}
+.gp-flow-tip {
+  width: 250px;
+  white-space: normal;
+}
+.gp-flow-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 14px;
+  pointer-events: stroke;
+  cursor: help;
+}
+.gp-flow-hit:focus-visible {
+  outline: none;
+  stroke: var(--app-accent);
+  stroke-opacity: 0.3;
+}
+.gp-flow.active {
+  stroke: var(--app-accent);
+}
+.gp-svg {
+  display: block;
+  user-select: none;
+}
+.gp-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+.gp-bg-land {
+  fill: var(--gp-land);
+  stroke: var(--gp-border);
+  stroke-width: 0.5;
+}
+.gp-zone {
+  stroke: var(--gp-border);
+  transition: fill 0.55s ease;
+  cursor: pointer;
+}
+.gp-zone:hover,
+.gp-zone.hovered {
+  filter: brightness(1.16) drop-shadow(0 2px 3px #0007);
+  stroke: var(--app-accent);
+}
+.gp-zone.sel {
+  stroke: var(--app-accent);
+  filter: brightness(1.12) drop-shadow(0 2px 4px #0008);
+}
+.gp-zone.hl {
+  stroke: var(--app-accent);
+  stroke-dasharray: 3 2;
+}
+.gp-hatch-bg {
+  fill: var(--gp-hatch-bg);
+}
+.gp-hatch-line {
+  stroke: var(--gp-hatch-line);
+}
+.gp-flow {
+  fill: none;
+  stroke: var(--gp-flow);
+  stroke-linecap: round;
+  stroke-dasharray: 2 9;
+  animation: gp-dash 1.2s linear infinite;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+.gp-arrow {
+  fill: var(--gp-flow);
+}
+/* During playback every frame sets the colours, so CSS transitions would only lag behind */
+.gp-animating .gp-zone,
+.gp-animating .gp-flow {
+  transition: none;
+}
+/* Re-blurring a changing map every frame is expensive (software rendering, VDI); use solid glass while moving */
+.gp-moving .gp-glass,
+.gp-moving .gp-panel {
+  backdrop-filter: none;
+  background: color-mix(in srgb, var(--app-surface) 96%, transparent);
+}
+.gp-label {
+  fill: #fff;
+  paint-order: stroke;
+  stroke: rgba(0, 0, 0, 0.55);
+  stroke-width: 2.6px;
+  font-weight: 600;
+  text-anchor: middle;
+  pointer-events: none;
+}
+.gp-draw {
+  stroke-dasharray: 2000;
+  stroke-dashoffset: 2000;
+  animation: gp-draw 1.4s ease forwards;
+}
+
+.gp-glass,
+.gp-tip {
+  background: var(--gp-glass);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--app-line);
+  border-radius: 10px;
+}
+.gp-tip {
+  padding: 4px 8px;
+  font-size: 12px;
+  color: var(--app-fg);
+  transform: translate(-50%, -130%);
+}
+.gp-banner {
+  background: color-mix(in srgb, #f59e0b 16%, var(--app-surface));
+  border: 1px solid color-mix(in srgb, #f59e0b 45%, transparent);
+  border-radius: 10px;
+  color: var(--app-fg);
+}
+.gp-panel {
+  background: color-mix(in srgb, var(--app-surface) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--app-line);
+  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.35);
+}
+.gp-preload {
+  background: color-mix(in srgb, var(--app-surface) 62%, transparent);
+  backdrop-filter: blur(4px);
+}
+.gp-logo {
+  background: linear-gradient(135deg, var(--gp-grad-a), var(--gp-grad-b));
+}
+.gp-seg-past {
+  background: color-mix(in srgb, var(--app-accent) 45%, transparent);
+}
+.gp-seg-fc {
+  background: rgba(217, 119, 6, 0.45);
+}
+.gp-seg-loading {
+  background: linear-gradient(90deg, var(--app-surface-2), color-mix(in srgb, var(--app-accent) 30%, transparent), var(--app-surface-2));
+  background-size: 200% 100%;
+  animation: gp-shimmer 1.4s linear infinite;
+}
+.gp-range {
+  appearance: none;
+  height: 18px;
+  background: transparent;
+  margin: 0;
+}
+.gp-range::-webkit-slider-runnable-track {
+  height: 4px;
+  background: transparent;
+}
+.gp-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: var(--app-fg);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--app-accent) 35%, transparent);
+  cursor: grab;
+}
+.gp-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--app-fg);
+}
+.gp-range:disabled::-webkit-slider-thumb {
+  opacity: 0.35;
+}
+
+@keyframes gp-dash {
+  to {
+    stroke-dashoffset: -22;
+  }
+}
+@keyframes gp-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes gp-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}

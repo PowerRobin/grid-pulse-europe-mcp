@@ -1,0 +1,7 @@
+node_modules/
+dist/
+*.log
+.env
+meta.json
+test/*.png
+test/*-log.txt

@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+  --font-sans: var(--host-font-sans, "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif);
+  --color-accent: var(--app-accent);
+  --color-accent-fg: var(--app-accent-fg);
+  --color-surface: var(--app-surface);
+  --color-surface-2: var(--app-surface-2);
+  --color-line: var(--app-line);
+  --color-fg: var(--app-fg);
+  --color-muted: var(--app-muted);
+  --animate-fade-up: fade-up 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+:root {
+  --app-accent: #2563eb;
+  --app-accent-fg: #ffffff;
+  --app-bg: var(--color-background-primary, #ffffff);
+  --app-surface: #ffffff;
+  --app-surface-2: #f1f5f9;
+  --app-line: #e2e8f0;
+  --app-fg: var(--color-text-primary, #0f172a);
+  --app-muted: var(--color-text-secondary, #64748b);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --app-accent: #60a5fa;
+  --app-accent-fg: #0b1120;
+  --app-bg: var(--color-background-primary, #0b1120);
+  --app-surface: #111827;
+  --app-surface-2: #1e293b;
+  --app-line: #263043;
+  --app-fg: var(--color-text-primary, #e5e7eb);
+  --app-muted: var(--color-text-secondary, #94a3b8);
+  color-scheme: dark;
+}
+
+html,
+body {
+  margin: 0;
+  background: transparent;
+  color: var(--app-fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--app-muted) 35%, transparent);
+  border-radius: 8px;
+}

@@ -1,0 +1,20 @@
+.energy-theme {
+  --app-fg: var(--colorNeutralForeground1);
+  --app-muted: var(--colorNeutralForeground2);
+  --app-surface: var(--colorNeutralBackground1);
+  --app-surface-2: var(--colorNeutralBackground3);
+  --app-line: var(--colorNeutralStroke2);
+  --app-accent: var(--colorBrandForeground1);
+  --color-fg: var(--app-fg);
+  --color-muted: var(--app-muted);
+  --color-surface: var(--app-surface);
+  --color-surface-2: var(--app-surface-2);
+  --color-line: var(--app-line);
+  --color-accent: var(--app-accent);
+}
+.energy-insight {
+  border-inline-start: 3px solid var(--colorBrandStroke1);
+  background: var(--colorBrandBackground2);
+  padding: 8px 12px;
+  border-radius: var(--borderRadiusMedium);
+}
